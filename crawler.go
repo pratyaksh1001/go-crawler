@@ -22,7 +22,7 @@ func normalizeURL(url string) (string, error) {
 func getHeadingFromHTML(html string) string {
 	res := ""
 	page, _ := goquery.NewDocumentFromReader(strings.NewReader(html))
-	res = page.Find("h1").First().Text()
+	res = page.Find("main").Find("h1").First().Text()
 	if res == "" {
 		res = page.Find("h2").First().Text()
 	}
